@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#04060d" />
+  <title>3D 스크롤 투어 — 흩어진 데이터가 ERP가 되기까지 | 주식회사 바틀</title>
+  <meta name="description" content="스크롤을 내리면 카메라가 장면 속으로 날아 들어갑니다. 엑셀·수기 장부·메신저로 흩어진 기록이 하나의 ERP로 조립되는 과정을 3D로 보여드립니다. 3분 무료 AI 진단으로 우리 회사 구성과 견적 확인." />
+  <link rel="canonical" href="https://bottlecorp.kr/world/" />
+  <meta property="og:title" content="3D 스크롤 투어 — 흩어진 데이터가 ERP가 되기까지" />
+  <meta property="og:description" content="스크롤이 카메라를 조종합니다. 흩어진 기록이 하나의 시스템으로 조립되는 과정을 직접 통과해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bottlecorp.kr/world/" />
+  <meta property="og:site_name" content="주식회사 바틀 | Bottle Inc." />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://bottlecorp.kr/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3D 스크롤 투어 — 흩어진 데이터가 ERP가 되기까지" />
+  <meta name="twitter:description" content="스크롤이 카메라를 조종합니다. 흩어진 기록이 하나의 시스템으로 조립되는 과정." />
+  <meta name="twitter:image" content="https://bottlecorp.kr/og.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20260725-1" />
+  <link rel="stylesheet" href="world.css?v=20260725-1" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="world-page">
+  <a class="skip" href="#landing">본문으로 이동</a>
+
+  <nav class="nav" aria-label="주요 메뉴">
+    <div class="nav-inner">
+      <a class="logo" href="/" aria-label="Bottle 홈">bottle<span>●</span></a>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+      <div class="menu">
+        <a href="/">홈</a><a href="/#products">Products</a><a href="/erpanalysis">ERP 견적 진단</a><a href="/#process">Process</a>
+        <a class="nav-cta" href="/erpanalysis">3분 무료 진단 <b>↗</b></a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 스크롤이 카메라 위치를 조종하는 3D 구간 -->
+    <section class="world" id="world" aria-label="ERP 구축 과정 3D 투어">
+      <div class="world-stage">
+        <canvas id="worldCanvas" aria-hidden="true"></canvas>
+
+        <div class="world-copy">
+          <article class="scene">
+            <p class="scene-tag"><i></i> SCENE 01 / DEPARTURE</p>
+            <h2>지금 회사의 데이터는<br /><em>흩어져 있습니다</em></h2>
+            <p>스크롤을 내리면 그 안으로 들어갑니다. 엑셀과 수기 장부, 메신저에 흩어진 기록이 하나의 시스템으로 조립되는 과정을 직접 통과해 보세요.</p>
+            <div class="scene-facts"><span>SCROLL = CAMERA</span><span>5 SCENES</span><span>BOTTLE ERP</span></div>
+          </article>
+
+          <article class="scene">
+            <p class="scene-tag"><i></i> SCENE 02 / THE NOISE</p>
+            <h2>기록은 있는데<br /><em>찾을 수가 없습니다</em></h2>
+            <p>재고는 엑셀에, 주문은 메신저에, 단가는 담당자 머릿속에 있습니다. 정보가 없어서가 아니라 한곳에 모이지 않아서 매번 다시 묻고, 다시 입력하게 됩니다.</p>
+            <div class="scene-facts"><span>중복 입력</span><span>버전 충돌</span><span>속인화된 업무</span></div>
+          </article>
+
+          <article class="scene">
+            <p class="scene-tag"><i></i> SCENE 03 / CONVERGENCE</p>
+            <h2>검증된 표준 모듈로<br /><em>먼저 뼈대를 세웁니다</em></h2>
+            <p>재고·생산, 구매·발주, 영업·정산, 회계 연동. 대부분의 회사가 똑같이 겪는 업무는 이미 검증된 모듈로 빠르게 세우고, 우리 회사만의 업무에 시간을 씁니다.</p>
+            <div class="scene-facts"><span>표준 구축 990만원~</span><span>12주~</span><span>17개 업종 권장 구성</span></div>
+          </article>
+
+          <article class="scene">
+            <p class="scene-tag"><i></i> SCENE 04 / AUTOMATION</p>
+            <h2>입력이 아니라<br /><em>흐름을 설계합니다</em></h2>
+            <p>주문이 들어오면 재고가 줄고, 발주가 제안되고, 마감 자료가 쌓입니다. 사람이 옮겨 적던 구간을 시스템이 이어받으면 남는 시간은 판단에 쓰입니다.</p>
+            <div class="scene-facts"><span>WORKFLOW</span><span>INTEGRATION</span><span>ALERT</span></div>
+          </article>
+
+          <article class="scene">
+            <p class="scene-tag"><i></i> SCENE 05 / ARRIVAL</p>
+            <h2>3분이면<br /><em>우리 회사 구성이 나옵니다</em></h2>
+            <p>회사 규모와 현재 관리 방식, 필요한 기능을 선택하면 AI가 권장 모듈 구성과 예상 견적, 일정을 담은 리포트를 즉시 만들어 드립니다. 무료이고 설치도 필요 없습니다.</p>
+            <div class="scene-actions">
+              <a class="btn primary magnetic" href="/erpanalysis">3분 무료 AI 진단 <span>↗</span></a>
+              <a class="btn ghost magnetic" href="mailto:dev@bottlecorp.kr">담당자와 이야기하기 <span>↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="world-hud" aria-hidden="true">
+          <span class="hud-step">01 / 05</span>
+          <span class="hud-bar"><i></i></span>
+          <span class="hud-hint"><b>↓</b> SCROLL TO FLY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 비행이 끝난 뒤의 실제 제안 -->
+    <section class="landing section" id="landing">
+      <div class="shell">
+        <div class="heading-row inverse">
+          <div class="section-label" data-reveal><span>01</span><p>WHAT YOU GET</p></div>
+          <h2 data-reveal>보여드린 과정은<br />실제 구축 순서입니다.</h2>
+        </div>
+        <div class="landing-grid">
+          <article data-reveal>
+            <b>01</b>
+            <h3>진단</h3>
+            <p>AI가 업종·규모·현재 관리 방식을 기준으로 필요한 모듈과 예상 견적, 일정을 정리해 드립니다. 3분, 무료입니다.</p>
+          </article>
+          <article data-reveal>
+            <b>02</b>
+            <h3>구축</h3>
+            <p>표준 모듈은 990만원 고정가로 빠르게, 우리 회사만의 업무는 정찰 옵션의 커스텀 개발로 연결합니다.</p>
+          </article>
+          <article data-reveal>
+            <b>03</b>
+            <h3>운영</h3>
+            <p>도입 이후의 사용률과 병목을 추적하며 개선합니다. 쓰이지 않는 시스템은 구축된 것이 아니라고 봅니다.</p>
+          </article>
+        </div>
+
+        <div class="landing-cta" data-reveal>
+          <div>
+            <h3>우리 회사엔 어떤 구성이 맞을까요?</h3>
+            <p>지금 3분 진단을 받아보시면 권장 모듈과 예상 금액이 바로 나옵니다. 상담 예약도, 설치도 필요 없습니다.</p>
+          </div>
+          <a class="btn primary magnetic" href="/erpanalysis">3분 무료 AI 진단 <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <a class="logo" href="/">bottle<span>●</span></a>
+      <p>AI PRODUCT COMPANY</p>
+      <p>© <span data-year></span> BOTTLE INC.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=20260718-5"></script>
+  <script src="world.js?v=20260725-1"></script>
+</body>
+</html>

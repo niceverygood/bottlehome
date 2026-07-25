@@ -1,0 +1,158 @@
+/* Bottle — 3D Scroll World
+   메인 styles.css 위에 얹는 페이지 전용 레이어. 색·타이포는 그대로 상속받는다. */
+
+body.world-page { background: #04060d; }
+
+/* ── 스크롤 트랙 + 고정 무대 ─────────────────────────────── */
+.world { position: relative; height: 620vh; }
+.world-stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  background: #04060d;
+}
+#worldCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.world-stage:before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 42%, rgba(4, 6, 13, .78) 100%),
+    linear-gradient(to bottom, rgba(4, 6, 13, .92), transparent 22%, transparent 74%, rgba(4, 6, 13, .94));
+}
+.world-stage:after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .35;
+  background-image:
+    linear-gradient(rgba(86, 123, 206, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 123, 206, .05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 68%);
+}
+
+/* ── 장면 카피 ───────────────────────────────────────────── */
+.world-copy {
+  position: absolute; inset: 0; z-index: 3;
+  display: grid; align-items: center;
+  pointer-events: none;
+}
+/* 카피가 놓이는 왼쪽 절반을 눌러 배경이 아무리 복잡해도 글이 읽히게 한다 */
+.world-copy:before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(4, 6, 13, .88) 0%, rgba(4, 6, 13, .66) 34%, rgba(4, 6, 13, .12) 62%, transparent 78%);
+}
+.js .scene {
+  position: absolute; inset: 0;
+  display: grid; align-content: center;
+  padding: 0 max(28px, calc(50vw - 680px));
+  transform: translate3d(0, 34px, 0);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.js .scene > * { max-width: 100%; }
+.scene p.scene-tag {
+  justify-self: start; margin: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 500 11px var(--mono); letter-spacing: .14em; color: #86a6f2;
+  padding: 9px 14px; border: 1px solid rgba(79, 124, 255, .35);
+  background: rgba(9, 15, 32, .55); backdrop-filter: blur(6px);
+}
+.scene p.scene-tag i {
+  width: 6px; height: 6px; border-radius: 50%; background: #4f7cff;
+  box-shadow: 0 0 12px #4f7cff; flex: none;
+}
+.scene h2 {
+  font: 700 clamp(34px, 5.4vw, 82px)/1.1 var(--display);
+  letter-spacing: -.055em; margin: 26px 0 0; color: #f2f6ff;
+  max-width: 15ch; text-shadow: 0 12px 60px rgba(4, 8, 20, .85);
+}
+.scene h2 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #9dbaff, #4f7cff);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.scene p {
+  margin: 26px 0 0; max-width: 46ch;
+  font-size: clamp(15px, 1.35vw, 18px); line-height: 1.8; color: #9fadc9;
+  word-break: keep-all; text-shadow: 0 6px 30px rgba(4, 8, 20, .9);
+}
+.scene-facts {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px;
+  font: 500 10px var(--mono); letter-spacing: .08em; color: #8fa5cf;
+}
+.scene-facts span {
+  padding: 9px 12px; border: 1px solid rgba(79, 124, 255, .26);
+  background: rgba(8, 13, 28, .5);
+}
+.scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; pointer-events: auto; }
+.scene .btn { text-decoration: none; }
+
+/* ── HUD ─────────────────────────────────────────────────── */
+.world-hud {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0;
+  padding: 0 max(28px, calc(50vw - 680px)) 26px;
+  display: flex; align-items: center; gap: 20px;
+  font: 500 10px var(--mono); letter-spacing: .1em; color: #7d8db0;
+  pointer-events: none;
+}
+.hud-step { color: #9dbaff; }
+.hud-bar { flex: 1; height: 1px; background: rgba(125, 141, 176, .28); position: relative; }
+.hud-bar i {
+  position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #234dff, #9dbaff);
+  box-shadow: 0 0 14px rgba(79, 124, 255, .8);
+}
+.hud-hint { transition: opacity .5s; }
+.hud-hint b { color: #9dbaff; font-weight: 500; }
+
+/* ── 착륙 이후 본문 ──────────────────────────────────────── */
+.landing { position: relative; z-index: 5; background: #060911; border-top: 1px solid #1c2740; }
+.landing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #1f2a42; margin-top: 60px;
+}
+.landing-grid article {
+  padding: 34px 28px 40px; border-right: 1px solid #1f2a42;
+  background: rgba(11, 16, 28, .7);
+}
+.landing-grid article:last-child { border-right: 0; }
+.landing-grid b {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid #365aa5; color: #78a0ff; background: rgba(79, 124, 255, .08);
+  font: 500 10px var(--mono);
+}
+.landing-grid h3 { font: 600 20px var(--display); color: #eff3ff; margin: 46px 0 14px; }
+.landing-grid p { margin: 0; font-size: 14px; line-height: 1.75; color: #8793ac; word-break: keep-all; }
+.landing-cta {
+  margin-top: 60px; padding: 46px; border: 1px solid #2a3c66;
+  background: radial-gradient(circle at 82% 20%, rgba(49, 95, 255, .22), transparent 42%), #0a1122;
+  display: flex; align-items: center; justify-content: space-between; gap: 34px; flex-wrap: wrap;
+}
+.landing-cta h3 { margin: 0; font: 700 clamp(26px, 3vw, 40px)/1.25 var(--display); letter-spacing: -.045em; color: #f2f6ff; }
+.landing-cta p { margin: 14px 0 0; color: #8fa0c2; font-size: 15px; line-height: 1.7; word-break: keep-all; }
+
+/* ── 반응형 · 접근성 ─────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .landing-grid { grid-template-columns: 1fr; }
+  .landing-grid article { border-right: 0; border-bottom: 1px solid #1f2a42; }
+  .landing-grid article:last-child { border-bottom: 0; }
+}
+@media (max-width: 720px) {
+  .world { height: 560vh; }
+  /* 좁은 화면에서는 카피가 가로 전체를 쓰므로 스크림도 위아래 방향으로 바꾼다 */
+  .world-copy:before {
+    background: linear-gradient(180deg, rgba(4, 6, 13, .35) 0%, rgba(4, 6, 13, .88) 22%, rgba(4, 6, 13, .88) 74%, rgba(4, 6, 13, .3) 100%);
+  }
+  .js .scene { padding: 0 18px; }
+  .scene h2 { max-width: 100%; font-size: clamp(30px, 8.5vw, 44px); }
+  .scene p { font-size: 15px; max-width: 100%; }
+  .scene-actions .btn { width: 100%; }
+  .world-hud { padding: 0 18px 20px; gap: 12px; }
+  .hud-hint { display: none; }
+}
+
+/* JS가 없으면 장면을 일반 문서 흐름으로 쌓아 그대로 읽히게 둔다 */
+.scene { position: relative; padding: 60px max(28px, calc(50vw - 680px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .scene { transition: none; }
+  .hud-bar i { box-shadow: none; }
+}
