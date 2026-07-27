@@ -72,3 +72,43 @@ h1,h2,h3{word-break:keep-all;overflow-wrap:break-word}
 body.menu-open{overflow:hidden}
 .statement h2 br,.process h2 br,.subscribe h2 br,.contact h2 br{display:none}
 }
+
+/* ── 03 / AI 스마트 ERP 섹션 ─────────────────────────────────────────── */
+.erp{position:relative;overflow:hidden;color:#f4f6fb;border-top:1px solid #1f2a42;background:radial-gradient(circle at 80% 18%,rgba(42,87,255,.2),transparent 42%),#080b13}
+.erp:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(86,123,206,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(86,123,206,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,rgba(0,0,0,.9),transparent 85%)}
+.erp .shell{position:relative;z-index:1}
+.erp-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:52px;border:1px solid #2a3c66;background:linear-gradient(140deg,#0b1120,#0e1a38)}
+.erp-lead{margin:0;font-size:17px;line-height:1.85;color:#9fadc9;max-width:56ch;word-break:keep-all}
+.erp-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border-top:1px solid rgba(121,161,255,.28)}
+.erp-stats>div{padding:20px 18px 0;border-right:1px solid rgba(121,161,255,.2)}
+.erp-stats>div:first-child{padding-left:0}
+.erp-stats>div:last-child{border-right:0}
+.erp-stats small{display:block;font:9px var(--mono);letter-spacing:.08em;color:#8094c3;margin-bottom:12px}
+.erp-stats strong{font:600 30px var(--display);letter-spacing:-.03em}
+.erp-stats em{font:normal 12px var(--mono);color:#91a6d7;margin-left:3px}
+.erp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.erp-tags{position:static;margin-top:28px;display:flex;flex-wrap:wrap;gap:7px}
+.erp-visual{display:grid;place-items:center}
+.erp-orb{position:relative;width:min(320px,100%);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(121,161,255,.38);border-radius:50%;box-shadow:0 0 90px rgba(49,95,255,.2)}
+.erp-orb i{position:absolute;border:1px solid rgba(121,161,255,.22);border-radius:50%}
+.erp-orb i:nth-child(1){inset:11%}
+.erp-orb i:nth-child(2){inset:23%}
+.erp-orb i:nth-child(3){inset:35%;background:rgba(79,124,255,.18);box-shadow:0 0 60px rgba(79,124,255,.4)}
+.erp-orb b{position:relative;z-index:2;font:700 24px var(--mono);color:#8eafff}
+.erp-steps-label{margin:80px 0 0;font:500 11px var(--mono);letter-spacing:.12em;color:#7898e4}
+.erp .process-list{margin-top:24px}
+@media(max-width:1050px){
+.erp-panel{grid-template-columns:1fr;gap:44px;padding:36px}
+.erp-visual{order:-1}
+.erp-orb{width:min(240px,70%)}
+}
+@media(max-width:720px){
+.erp-panel{padding:24px}
+.erp-lead{font-size:15.5px}
+.erp-stats>div{padding:14px 8px 0}
+.erp-stats strong{font-size:20px}
+.erp-stats small{font-size:7.5px}
+.erp-stats em{font-size:10px}
+.erp-actions .btn{width:100%}
+.erp-steps-label{margin-top:56px}
+}
