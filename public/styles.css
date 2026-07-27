@@ -112,3 +112,30 @@ body.menu-open{overflow:hidden}
 .erp-actions .btn{width:100%}
 .erp-steps-label{margin-top:56px}
 }
+
+/* ── 페이지 전체를 관통하는 비행 배경 ────────────────────────────────── */
+body.flight{background:#04060d}
+.flight-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+.flight-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 30%,rgba(4,6,13,.55) 100%)}
+.flight .nav,.flight main,.flight footer{position:relative;z-index:1}
+/* 섹션 배경을 반투명으로 낮춰 뒤의 비행 장면이 비치게 한다 */
+.flight .hero{background:transparent}
+.flight .hero-grid{opacity:.35}
+.flight .statement,.flight .products,.flight .erp,.flight .subscribe{background-image:none;background-color:rgba(6,9,17,.66)}
+.flight .contact{background-image:none;background-color:rgba(6,9,17,.76)}
+.flight footer{background:rgba(4,6,13,.9)}
+/* 글이 놓이는 카드·패널은 불투명하게 유지해 가독성을 지킨다 */
+.flight .product,.flight .cap-grid article,.flight .process-list article,.flight .erp-panel,.flight .ai-core{backdrop-filter:blur(10px)}
+.flight .cap-grid article{background:rgba(11,16,28,.88)}
+.flight .cap-grid article:nth-child(even){background:rgba(14,21,38,.9)}
+.flight .process-list article{background:rgba(12,18,31,.88)}
+.flight .erp-panel{background:linear-gradient(140deg,rgba(11,17,32,.92),rgba(14,26,56,.92))}
+.flight .statement-text,.flight .hero-lead,.flight .heading-row>p{text-shadow:0 4px 24px rgba(4,6,13,.8)}
+.flight h1,.flight h2{text-shadow:0 8px 40px rgba(4,6,13,.7)}
+@media(max-width:720px){
+/* 좁은 화면에서는 배경을 더 눌러 본문 대비를 확보한다 */
+.flight .statement,.flight .products,.flight .erp,.flight .subscribe{background-color:rgba(6,9,17,.8)}
+}
+@media(prefers-reduced-motion:reduce){
+.flight-canvas{opacity:.5}
+}
