@@ -60,7 +60,7 @@
   }
 
   if ("IntersectionObserver" in window) {
-    var sections = Array.prototype.slice.call(document.querySelectorAll("#products, #capability, #process, #contact"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll("#mission, #products, #erp, #contact"));
     var sectionObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
