@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>반복 업무 무료 계산: 자동화할 만한지 확인하기 | 주식회사 바틀</title>
+<meta name="description" content="한 달 건수와 걸리는 시간을 넣으면 월 절감액과 구축비 회수 기간을 계산합니다. 연락처 없이 바로 써 보고, 원하시면 무료 검토를 신청하세요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://bottlecorp.kr/check/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="매달 옮겨 적는 일, 몇 시간인지 계산해 보세요">
+<meta property="og:description" content="한 달 건수와 걸리는 시간을 넣으면 월 절감액과 구축비 회수 기간을 계산합니다. 연락처 없이 바로 써 보고, 원하시면 무료 검토를 신청하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bottlecorp.kr/check/">
+<meta property="og:site_name" content="주식회사 바틀 | Bottle Inc.">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e18);--ink:light-dark(#0a0e18,#f1f4fb);--sub:light-dark(#525b6e,#a7b1c7);--line:light-dark(#d9deea,#2a3349);--soft:light-dark(#eef2ff,#141b2d);--card:light-dark(#fff,#111727);--blue:light-dark(#2350ff,#8aa5ff);--stop:light-dark(#b93212,#ff9a7d);--stopbg:light-dark(#ffece6,#381d17);--band:#2350ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,p,ol,ul,dl,dd{margin:0;padding:0}
+.band{padding-inline:max(16px,calc((100vw - 1200px)/2))}
+.top{background:var(--band);color:#fff;padding-bottom:150px}
+nav{display:flex;align-items:center;gap:6px 24px;padding-block:16px}
+nav a{color:#fff;text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+nav .logo{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 56px;align-items:end;padding-block:36px 40px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:700}
+.hero p{font-size:17px}
+.desk{margin-top:-150px;padding-bottom:72px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px #0a0e1826;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+.in{background:var(--soft);padding:24px}.out{padding:24px}
+.in h2,.out h2{font-size:19px;letter-spacing:-.02em;margin-bottom:16px}
+label{font-weight:600;font-size:15px}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 11px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{resize:vertical}
+input[aria-invalid=true]{border:2px solid var(--stop)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top :focus-visible{outline-color:#fff}
+.f{margin-bottom:16px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:end}
+.hint,.err{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.err{color:var(--stop);font-weight:600}.err:empty{display:none}
+.big{font-size:clamp(52px,7vw,76px);line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:4px 0 20px}
+.big small{font-size:20px;letter-spacing:0;margin-left:4px}
+.bar{height:22px;margin:4px 0 14px;background:var(--line);border-radius:4px;min-width:3px;transition:width .25s}
+.bar.after{background:var(--blue)}
+.out dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:18px 0;padding-block:14px;border-block:1px solid var(--line)}
+.out dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{font-weight:700;font-size:18px;margin-bottom:6px}.note{color:var(--sub);font-size:14px}
+.apply{background:var(--soft);padding-block:72px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;align-items:start}
+.apply h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.03em;margin-bottom:14px}
+.apply ol{margin:24px 0;padding-left:22px}.apply ol li{margin-bottom:12px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.box{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;min-height:32px;cursor:pointer;font-size:16px}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--band)}
+.box ul{margin-top:8px;padding-left:20px;font-size:14px;color:var(--sub)}
+button{width:100%;min-height:50px;padding:12px 24px;font:inherit;font-size:17px;font-weight:700;background:var(--band);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:hover{background:#1a3fd6}button:disabled{opacity:.55;cursor:default}
+#done{border:2px solid var(--blue);border-radius:10px;padding:20px;margin-top:20px}
+#done h2{font-size:22px;margin-bottom:6px}#done pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:12px 0 0}
+footer{padding-block:24px;font-size:14px;color:var(--sub)}footer a{color:inherit}
+.trap{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.tool,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-block:20px 32px}}
+@media(max-width:520px){.in,.out,form{padding:18px 16px}.apply{padding-block:52px}.desk{padding-bottom:52px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head>
+<body>
+<header class="top band"><nav aria-label="주요 메뉴"><a class="logo" href="/" aria-label="바틀 홈페이지">Bottle</a><a href="#apply">무료 검토 신청</a></nav>
+<div class="hero"><h1>매달 옮겨 적는 일, 몇 시간인지 계산해 보세요</h1><p>숫자 네 개를 넣으면 자동화할 만한지 바로 보여드립니다. 연락처를 남기지 않아도 됩니다.</p></div></header>
+<main>
+<section class="desk band"><div class="tool">
+    <div class="in"><h2>우리 회사 숫자</h2>
+      <div class="f"><label for="work">어떤 일인가요?</label>
+        <select id="work"><option>발주서·주문 입력</option><option>엑셀 취합·정산</option><option>견적서·서류 작성</option><option>그 밖의 반복 업무</option></select></div>
+      <div class="pair">
+        <div class="f"><label for="count">한 달 건수</label><input id="count" type="number" inputmode="numeric" min="1" max="100000" value="600"></div>
+        <div class="f"><label for="mins">한 건에 걸리는 시간(분)</label><input id="mins" type="number" inputmode="decimal" min="0.1" max="600" step="any" value="6"></div>
+        <div class="f"><label for="files">한 건에 다루는 파일 수</label><input id="files" type="number" inputmode="numeric" min="1" max="100" value="1"></div>
+        <div class="f"><label for="wage">시간당 인건비(원)</label><input id="wage" type="number" inputmode="numeric" min="1000" max="1000000" step="any" value="20000"></div>
+      </div>
+      <span class="hint">처음 숫자는 예시입니다. 우리 회사 숫자로 바꿔 보세요.</span>
+      <span class="err" id="calcErr" role="alert"></span>
+    </div>
+    <div class="out" aria-live="polite"><h2>계산 결과</h2>
+      <div>지금 한 달에 쓰는 시간</div>
+      <div class="big"><span id="now">60</span><small>시간</small></div>
+      <div>지금 <b id="nowL"></b></div><div class="bar" style="width:100%"></div>
+      <div>자동화 후 <b id="aftL"></b></div><div class="bar after" id="aftB"></div>
+      <dl><dt>월 절감액</dt><dd id="save"></dd><dt>월 운영비</dt><dd id="run"></dd><dt>구축비</dt><dd id="build"></dd><dt>구축비 회수 기간</dt><dd id="back"></dd></dl>
+      <p class="verdict" id="verdict"></p>
+      <p class="note">시간이 75% 줄어든다고 가정한 값이며, 실제 효과는 업무마다 다릅니다. 금액은 VAT 별도입니다. 회수 기간은 진단 후 30일 안에 계약해 구축비에서 진단비 30만 원을 뺀 경우입니다.</p>
+    </div>
+</div></section>
+
+<section class="apply band" id="apply"><div class="two">
+  <div>
+    <h2>담당자가 직접 검토해 드립니다</h2>
+    <p>위 숫자와 함께 신청하시면, 자동화할 만한지 검토해 메일로 답해 드립니다. 검토는 무료입니다.</p>
+    <ol>
+      <li><b>무료 검토.</b> 적어주신 내용으로 진단이 필요한 규모인지 알려드립니다.</li>
+      <li><b>5영업일 진단, 30만 원(VAT 별도).</b> 원하실 때만 진행합니다. 실제 양식으로 시험하고 보고서를 드립니다.</li>
+      <li><b>구축.</b> 진단 후 30일 안에 계약하시면 진단비를 구축비에서 빼드립니다. 이득이 크지 않으면 권하지 않습니다.</li>
+    </ol>
+    <p>주식회사 바틀은 2018년에 설립됐고, 약국 처방전을 인식하는 시스템과 의료기관의 청구·원무 자동화 시스템을 개발했습니다.</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="f"><label for="company">회사명</label><input id="company" autocomplete="organization" maxlength="80" aria-describedby="companyE"><span class="err" id="companyE"></span></div>
+    <div class="f"><label for="person">담당자 이름</label><input id="person" autocomplete="name" maxlength="40" aria-describedby="personE"><span class="err" id="personE"></span></div>
+    <div class="f"><label for="email">답변받을 이메일</label><input id="email" type="email" autocomplete="email" maxlength="120" aria-describedby="emailE"><span class="err" id="emailE"></span></div>
+    <div class="f"><label for="memo">업무 설명 <span class="hint" style="display:inline">(선택)</span></label><textarea id="memo" rows="3" maxlength="1000" placeholder="예: 거래처 20곳의 발주서를 메일로 받아 ERP에 입력합니다"></textarea><span class="hint">고객이나 직원의 개인정보는 적지 마세요.</span></div>
+    <div class="trap" aria-hidden="true"><label for="site2">비워두세요</label><input id="site2" tabindex="-1" autocomplete="off"></div>
+
+    <div class="box">
+      <label class="check" for="agreeP"><input type="checkbox" id="agreeP" aria-describedby="agreePE"><span>[필수] 개인정보 수집·이용에 동의합니다</span></label>
+      <ul><li>목적: 무료 검토와 답변</li><li>항목: 회사명, 담당자 이름, 이메일, 업무 설명, 계산에 넣은 숫자</li><li>보관: 신청일부터 1년. 요청하시면 바로 삭제합니다.</li><li>동의하지 않으실 수 있지만, 그 경우 신청을 받을 수 없습니다.</li></ul>
+      <span class="err" id="agreePE"></span>
+    </div>
+    <div class="box">
+      <label class="check" for="agreeA"><input type="checkbox" id="agreeA"><span>[선택] 광고성 정보를 이메일로 받는 데 동의합니다</span></label>
+      <ul><li>보내는 곳: 주식회사 바틀</li><li>내용: 업무 자동화 서비스와 가격, 행사 안내</li><li>이용 항목: 회사명, 담당자 이름, 이메일</li><li>보관: 동의를 철회하실 때까지, 최대 2년</li><li>동의하지 않으셔도 무료 검토는 똑같이 받으실 수 있습니다. 받은 메일에 '수신거부'라고 답장하시면 언제든 철회됩니다.</li></ul>
+    </div>
+    <button id="send">무료 검토 신청하기</button>
+    <span class="err" id="sendE" role="alert"></span>
+    <div id="done" tabindex="-1" hidden><h2 id="doneT"></h2><p id="doneP"></p><pre id="doneR"></pre></div>
+  </form>
+</div></section>
+</main>
+<footer class="band"><p>주식회사 바틀 | 대표 한승수 | 경기도 성남시 분당구 판교로289번길 20 2동 8층</p><p>문의, 개인정보 삭제, 수신거부: <a href="mailto:dev@bottlecorp.kr">dev@bottlecorp.kr</a></p></footer>
+
+<script>
+{
+// 신청을 저장하는 전용 Supabase 프로젝트(ax-leads). 방문자는 신청을 넣기만 하고 읽을 수 없습니다.
+// 키는 공개해도 되는 publishable 키(sb_publishable_...)만 넣습니다. secret 키는 절대 넣지 마세요.
+const SUPABASE_URL = "https://gvnnzfhzovqddiiltwky.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EcnEhzpv2etHNh66_H0wWA_3tRD5Q4R";
+// 동의 문구를 바꾸면 이 값도 바꿔, 어떤 문구에 동의했는지 남깁니다.
+const CONSENT_VERSION = "2026-12-27";
+
+const $ = i => document.getElementById(i);
+const won = n => Math.round(n / 10000 * 10) / 10;
+const man = n => won(n).toLocaleString("ko-KR") + "만 원";
+const hrs = n => (Math.round(n * 10) / 10).toLocaleString("ko-KR");
+const TIERS = [[1000, 3000000, 200000], [3000, 5000000, 500000], [5000, 10000000, 1000000]];
+const nums = ["count", "mins", "files", "wage"];
+let result = null;
+
+function calc() {
+  const bad = nums.find(i => !$(i).value || !$(i).checkValidity());
+  nums.forEach(i => $(i).setAttribute("aria-invalid", i === bad));
+  $("calcErr").textContent = bad ? `'${$(bad).labels[0].textContent}'에 ${Number($(bad).min).toLocaleString()}~${Number($(bad).max).toLocaleString()} 사이의 숫자를 넣어주세요.` : "";
+  if (bad) {
+    result = null;
+    ["now", "nowL", "aftL", "save", "run", "build", "back"].forEach(i => $(i).textContent = "-");
+    $("aftB").style.width = "0"; $("verdict").textContent = "숫자를 확인해 주세요."; return;
+  }
+  const [c, m, f, w] = nums.map(i => Number($(i).value));
+  const now = c * m / 60, after = now * .25, save = (now - after) * w, total = c * f;
+  const t = TIERS.find(t => total <= t[0]);
+  const net = t ? save - t[2] : null, back = t && net > 0 ? (t[1] - 300000) / net : null;
+  $("now").textContent = hrs(now); $("nowL").textContent = hrs(now) + "시간"; $("aftL").textContent = hrs(after) + "시간";
+  $("aftB").style.width = "25%"; $("save").textContent = man(save);
+  $("run").textContent = t ? man(t[2]) : "별도 확인"; $("build").textContent = t ? man(t[1]) : "별도 확인";
+  $("back").textContent = !t ? "별도 확인" : back === null ? "회수 어려움" : back > 120 ? "10년 넘음" : "약 " + hrs(back) + "개월";
+  $("verdict").textContent = !t ? "한 달 파일이 5,000개를 넘어 따로 확인이 필요합니다." : back !== null && back <= 12 ? "자동화를 검토할 만합니다." : "지금은 자동화를 권하지 않습니다.";
+  result = { 업무: $("work").value, 월건수: c, 건당분: m, 건당파일: f, 시간당인건비: w, 월시간: Math.round(now * 10) / 10, 판정: $("verdict").textContent };
+}
+[...nums, "work"].forEach(i => $(i).addEventListener("input", calc));
+calc();
+
+function err(id, msg) { $(id + "E").textContent = msg; $(id).setAttribute("aria-invalid", !!msg); return msg ? id : null; }
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("sendE").textContent = ""; $("done").hidden = true;
+  if ($("site2").value) return;
+  const mail = $("email").value.trim();
+  const first = [
+    err("company", $("company").value.trim() ? "" : "회사명을 적어주세요."),
+    err("person", $("person").value.trim() ? "" : "담당자 이름을 적어주세요."),
+    err("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? "" : "이메일 주소를 확인해 주세요."),
+    err("agreeP", $("agreeP").checked ? "" : "신청하려면 개인정보 수집·이용 동의가 필요합니다.")
+  ].find(Boolean);
+  if (first) { $(first).focus(); return; }
+  if (!result) { $("sendE").textContent = "위 계산기의 숫자를 확인해 주세요."; $("count").focus(); return; }
+  const at = new Date();
+  // 동의 일시와 방법은 방문자가 바꿀 수 없도록 DB가 직접 기록합니다.
+  const data = { company: $("company").value.trim(), person: $("person").value.trim(), email: mail, memo: $("memo").value.trim() || null, calc: result,
+    privacy_agreed: true, ad_agreed: $("agreeA").checked, consent_version: CONSENT_VERSION };
+  $("send").disabled = true;
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/ax_leads", { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Prefer: "return=minimal" }, body: JSON.stringify(data) });
+    if (!r.ok) throw 0;
+  } catch { $("sendE").textContent = "신청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 dev@bottlecorp.kr로 보내주세요."; return; }
+  finally { $("send").disabled = false; }
+  $("doneT").textContent = "신청을 받았습니다";
+  $("doneP").textContent = "검토한 뒤 적어주신 메일로 답해 드리겠습니다.";
+  $("doneR").textContent = `회사명: ${data.company}\n담당자: ${data.person}\n이메일: ${data.email}\n업무: ${result.업무}, 월 ${result.월시간}시간\n광고 수신: ${data.ad_agreed ? "동의" : "동의하지 않음"}\n동의 일시: ${at.toLocaleString("ko-KR")}\n동의 방법: 웹 신청 페이지 체크`;
+  $("form").reset(); $("done").hidden = false; $("done").focus();
+});
+}
+</script>
+</body></html>
